@@ -1,0 +1,78 @@
+format = """
+$directory\
+$git_branch\
+$git_status\
+$cmd_duration\
+$line_break\
+$character"""
+
+[character]
+success_symbol = "[❯](white)"
+error_symbol   = "[❯](bold white)"
+vimcmd_symbol  = "[❮](white)"
+
+[directory]
+style            = "white"
+truncation_length = 3
+truncate_to_repo = true
+format           = "[$path]($style)[$read_only]($read_only_style) "
+read_only        = " 󰌾"
+read_only_style  = "dimmed white"
+
+[git_branch]
+style  = "dimmed white"
+symbol = " "
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style     = "dimmed white"
+format    = "([$all_status$ahead_behind]($style) )"
+conflicted = "!!"
+ahead      = "⇡${count}"
+behind     = "⇣${count}"
+diverged   = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked  = "?"
+stashed    = "≡"
+modified   = "~"
+staged     = "+"
+renamed    = "»"
+deleted    = "✘"
+
+[cmd_duration]
+style          = "dimmed white"
+format         = "[$duration]($style) "
+min_time       = 2000
+show_milliseconds = false
+
+[python]
+style  = "dimmed white"
+symbol = " "
+
+[nodejs]
+style  = "dimmed white"
+symbol = " "
+
+[rust]
+style  = "dimmed white"
+symbol = " "
+
+[golang]
+style  = "dimmed white"
+symbol = " "
+
+[docker_context]
+style  = "dimmed white"
+symbol = " "
+
+[package]
+style  = "dimmed white"
+symbol = "󰏗 "
+
+[time]
+disabled = true
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true
